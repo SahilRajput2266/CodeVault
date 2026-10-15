@@ -1,0 +1,24 @@
+{
+  "name": "codevault",
+  "version": "1.0.0",
+  "description": "Local-first developer code snippet manager, syntax highlighter & markdown cheat-sheet exporter.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "code-snippets",
+    "developer-tools",
+    "syntax-highlighting",
+    "markdown",
+    "cheatsheet",
+    "snippets-manager",
+    "productivity"
+  ],
+  "author": "Sahil Chauhan <sahilrajput6244@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
