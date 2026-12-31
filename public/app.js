@@ -1,6 +1,7 @@
 let snippets = [];
 let currentLangFilter = '';
 let currentSearch = '';
+let latestRequest = 0;
 
 const snippetsContainer = document.getElementById('snippetsContainer');
 const searchInput = document.getElementById('searchInput');
@@ -33,8 +34,12 @@ async function fetchSnippets() {
   if (currentSearch) params.append('q', currentSearch);
   if (currentLangFilter) params.append('lang', currentLangFilter);
 
+  // Typing fast sends several searches; only the newest answer may be shown.
+  const request = ++latestRequest;
   const res = await fetch('/api/snippets?' + params.toString());
-  snippets = await res.json();
+  const found = await res.json();
+  if (request !== latestRequest) return;
+  snippets = found;
   renderSnippets();
 }
 
@@ -55,31 +60,33 @@ function renderSnippets() {
       <div class="snip-header">
         <div class="snip-title">${escapeHtml(snip.title)}</div>
         <div class="snip-actions">
-          <button class="copy-snip-btn" onclick="copyCode(this, `${encodeURIComponent(snip.code)}`)">
+          <button class="copy-snip-btn">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             Copy
           </button>
-          <button class="del-snip-btn" onclick="deleteSnippet('${snip.id}')">&times;</button>
+          <button class="del-snip-btn" aria-label="Delete ${escapeHtml(snip.title)}">&times;</button>
         </div>
       </div>
       ${snip.description ? `<div class="snip-desc">${escapeHtml(snip.description)}</div>` : ''}
       <div class="snip-code-wrap">
-        <pre><code class="language-${snip.language}">${escapeHtml(snip.code)}</code></pre>
+        <pre><code class="language-${escapeHtml(snip.language)}">${escapeHtml(snip.code)}</code></pre>
       </div>
       <div class="snip-footer">
         <div class="snip-tags">${tagsHtml}</div>
         <div class="snip-lang">${escapeHtml(snip.language)}</div>
       </div>
     `;
+    card.querySelector('.copy-snip-btn').onclick = (e) => copyCode(e.currentTarget, snip.code);
+    card.querySelector('.del-snip-btn').onclick = () => deleteSnippet(snip.id);
     snippetsContainer.appendChild(card);
   });
 
-  hljs.highlightAll();
+  // Colours come from a CDN; without internet the code still shows in plain text.
+  if (window.hljs) snippetsContainer.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
 }
 
-function copyCode(btn, encodedCode) {
-  const code = decodeURIComponent(encodedCode);
-  navigator.clipboard.writeText(code);
+async function copyCode(btn, code) {
+  await navigator.clipboard.writeText(code);
   const orig = btn.innerHTML;
   btn.innerHTML = '✓ Copied';
   setTimeout(() => btn.innerHTML = orig, 1500);
@@ -114,7 +121,7 @@ addSnippetForm.onsubmit = async (e) => {
 
 function escapeHtml(str) {
   if (!str) return '';
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 fetchSnippets();

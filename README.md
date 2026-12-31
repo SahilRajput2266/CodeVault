@@ -9,16 +9,16 @@
 ---
 
 ## 🌟 Overview
-**CodeVault** is a privacy-first, ultra-responsive code notebook tailored for software engineers. Keep your reusable Docker configs, SQL queries, Redis locking recipes, and React hooks organized in one central place with full-text search, syntax highlighting, and 1-click Markdown cheat-sheet exports.
+**CodeVault** is a code notebook that runs on your own computer. Your snippets are saved in one file, `data/snippets.json`, and only your computer can open the app. Keep your reusable Docker configs, SQL queries, Redis locking recipes, and React hooks organized in one central place with full-text search, syntax highlighting, and 1-click Markdown cheat-sheet exports.
 
 ---
 
 ## 🚀 Key Features
-- **🔍 Full-Text Multi-Token Search:** Search instantly across titles, tags, and raw code syntax with zero lag.
-- **🎨 Multi-Language Syntax Engine:** Highlight.js integration supporting JavaScript, TypeScript, SQL, YAML, Python, Bash, and JSON.
+- **🔍 Full-Text Search:** Search titles, descriptions, tags and code. Several words narrow the result.
+- **🎨 Multi-Language Syntax Engine:** Highlight.js integration supporting JavaScript, TypeScript, SQL, YAML, Python, Bash, and JSON (loaded from a CDN).
 - **📋 1-Click Clipboard Copy:** Effortlessly copy clean code directly to your clipboard with visual feedback.
 - **📥 Markdown Cheat-Sheet Exporter:** Export your entire vault as a formatted `.md` document for team documentation or GitHub gists.
-- **🏷️ Tag-Based Taxonomy:** Filter snippets by domain tags (e.g., `#Distributed-Systems`, `#Docker`, `#PostgreSQL`).
+- **🏷️ Tag-Based Taxonomy:** Tag your snippets and search by tag (e.g., `#Distributed-Systems`, `#Docker`, `#PostgreSQL`).
 - **💎 Obsidian Cyan Glass HUD:** Obsidian dark mode styling designed for low eye-strain during extended coding sessions.
 
 ---
@@ -44,7 +44,7 @@ npm install
 npm start
 ```
 
-Open **`http://localhost:3012`** in your browser.
+Open **`http://localhost:3012`** in your browser. To keep the data somewhere else, set `DATA_FILE` to a path.
 
 ---
 
