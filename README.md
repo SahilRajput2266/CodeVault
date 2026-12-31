@@ -50,5 +50,6 @@ Open **`http://localhost:3012`** in your browser.
 
 ## 👤 Author
 **Sahil Chauhan (Sahil Rajput)**  
+- Website: [sahilchauhan.dev](https://www.sahilchauhan.dev)  
 - GitHub: [@SahilRajput2266](https://github.com/SahilRajput2266)  
 - Email: sahilrajput6244@gmail.com
